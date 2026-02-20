@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio · Neural Graph</title>
+  <meta name="description" content="Portfolio interactivo con red de conocimiento estilo Obsidian" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar: project detail panel -->
+  <aside id="sidebar" class="sidebar collapsed">
+    <button id="close-btn" class="close-btn" aria-label="Cerrar">✕</button>
+    <div id="sidebar-content"></div>
+  </aside>
+
+  <!-- Main Graph Canvas -->
+  <main id="graph-container">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>Neural Portfolio</span>
+      </div>
+      <div class="search-wrap">
+        <input id="search" type="text" placeholder="Buscar proyecto o etiqueta..." autocomplete="off" />
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-ghost" id="toggle-labels">Etiquetas</button>
+        <button class="btn-ghost" id="reset-btn">Reset</button>
+      </div>
+    </header>
+
+    <!-- Legend / Filter pills -->
+    <div id="legend" class="legend"></div>
+
+    <!-- SVG Graph -->
+    <svg id="graph"></svg>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip hidden"></div>
+
+    <!-- Stats bar -->
+    <footer class="stats-bar">
+      <span id="stats-projects"></span>
+      <span id="stats-tags"></span>
+      <span class="hint">Haz clic en un nodo · Arrastra para explorar · Scroll para zoom</span>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="graph.js"></script>
+</body>
+</html>
